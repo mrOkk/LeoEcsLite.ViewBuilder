@@ -34,8 +34,15 @@ namespace EntityBuilder
 
         public static int GetFirstEntity<T>(this EcsWorld world) where T : struct
         {
-            var pool = world.Filter<T>().End(1);
-            foreach (var entity in pool)
+            var type = typeof(T);
+
+            if (!_filterCache.TryGetValue(type, out var filter))
+            {
+                filter = world.Filter<T>().End(1);
+                _filterCache[type] = filter;
+            }
+
+            foreach (var entity in filter)
             {
                 return entity;
             }
