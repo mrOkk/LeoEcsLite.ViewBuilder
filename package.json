@@ -1,7 +1,7 @@
 {
   "name": "com.mrokk.ecsliteentitybuilder",
   "author": "mrOkk",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "displayName": "LeoEcsLite EntityBuilder",
   "description": "Utility extension for LeoEcsLite",
   "unity": "2020.3",

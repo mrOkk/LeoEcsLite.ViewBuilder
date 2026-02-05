@@ -36,7 +36,7 @@ namespace EntityBuilder
         {
             var type = typeof(T);
 
-            if (!_filterCache.TryGetValue(type, out var filter))
+            if (!_filterCache.TryGetValue(type, out var filter) || world != filter.GetWorld())
             {
                 filter = world.Filter<T>().End(1);
                 _filterCache[type] = filter;
@@ -53,7 +53,7 @@ namespace EntityBuilder
         {
             var type = typeof(T);
 
-            if (!_filterCache.TryGetValue(type, out var filter))
+            if (!_filterCache.TryGetValue(type, out var filter) || world != filter.GetWorld())
             {
                 filter = world.Filter<T>().End(1);
                 _filterCache[type] = filter;
